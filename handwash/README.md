@@ -119,7 +119,7 @@ Classifier, validation windows (every 4th frame), 30 epochs, label of the window
 
 ## Usage
 
-Run from `ActionClassifier/handwash/`:
+Run from `handwash/`:
 
 ```bash
 python extract.py --mode engine --conf 0.3            # landmarks of all METC videos with the hands engine -> cache/kpt-engine-0.3/ (--mode video|image: MediaPipe CPU)
