@@ -4,14 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Goal
 
-Care-setting models (hospital, waiting room, home) as small classifiers on short keypoint sequences, TensorRT engines on the GPU. Moved out of ModelTemplate (`ActionClassifier/`) on 2026-11-30 with its history. One folder per task, each with its own README (results, options, limits); read it before changing one.
+Action recognition trained as small classifiers on short keypoint sequences (hands, body pose), TensorRT engines on the GPU; each folder is one task and doubles as a recipe for the next. Moved out of ModelTemplate (`ActionClassifier/`) on 2026-11-30 with its history. One folder per task, each with its own README (results, options, limits); read it before changing one.
 
 - `handwash/` — WHO hand-washing step and washing time from MediaPipe hand landmarks. `hands.py` rebuilds MediaPipe HandLandmarker (palm detector, fixed-shape 2-hand NMS, GridSample rotated crop, landmarks, tracking state in/out) as one TensorRT graph; `train.py` (TCN, `Window` = filling + normalization + TCN exported as the classifier engine), `run.py` (video -> both engines -> step per frame + washing time, alerts), `pskus_eval.py` (whole PSKUS, the settled scoring: frames +-1 s, 40 s rule), `seg.py` (whole-video MS-TCN, train/eval by DataSet split, the default model of `run.py`). METC data in `data/handwash/metc`, PSKUS in `data/handwash/pskus`.
 - Planned: posture / falls (2 s windows of body pose) and stillness events; plan in the root README.
 
 ## Commands
 
-No build or test suite. Scripts run **from inside their folder** (they import siblings and use relative `data/`, `cache/`, `weight/`, all git-ignored). Venv: `.venv` -> `~/.dev/venvs/HealthcareModel` (inherits the shared env: torch, TensorRT 11, onnx, onnxruntime, opencv). Needs an NVIDIA GPU and `trtexec` on `PATH`; `hands.py` converts MediaPipe's TFLite once with `uv run --with tf2onnx`.
+No build or test suite. Scripts run **from inside their folder** (they import siblings and use relative `data/`, `cache/`, `weight/`, all git-ignored). Venv: `.venv` -> `~/.dev/venvs/ActionRecognition` (inherits the shared env: torch, TensorRT 11, onnx, onnxruntime, opencv). Needs an NVIDIA GPU and `trtexec` on `PATH`; `hands.py` converts MediaPipe's TFLite once with `uv run --with tf2onnx`.
 
 ```bash
 cd handwash && python seg.py eval weight/seg-v2-s0 weight/seg-v2-s1 --set test --tta --soft --penalty 5 --alert 2   # default ensemble on the landmark caches (no videos needed)

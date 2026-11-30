@@ -2,7 +2,7 @@
 
 ## Doing: nothing open
 
-Repo created 2026-11-30 from ModelTemplate `ActionClassifier/` (history kept by `git subtree split`), caches and weights moved over; `seg.py eval` on test gives the same numbers (87.6 / 86.0, either rule 0.8% FA / 80.4% caught). Not on GitHub yet: `/push` creates `tuan2k33/HealthcareModel` (public, the user's call).
+Repo created 2026-11-30 from ModelTemplate `ActionClassifier/` (history kept by `git subtree split`), caches and weights moved over; `seg.py eval` on test gives the same numbers (87.6 / 86.0, either rule 0.8% FA / 80.4% caught). Not on GitHub yet: `/push` creates `tuan2k33/ActionRecognition` (public, the user's call).
 
 ## Next
 - Posture / falls (user's design): 2 s windows of body pose -> walking, sitting down, standing still, lying, falling (sudden change such as standing -> lying -> sitting up). Pose model: MediaPipe Pose Landmarker or RF-DETR Keypoint (both Apache-2.0) on person crops (top-down). Data: CAUCAFall (CC BY 4.0) + GMDCSA24 (MIT), ~260 clips; the rest of the public fall sets are non-commercial, so own recordings are likely needed. Cameras: clinic waiting areas or homes.

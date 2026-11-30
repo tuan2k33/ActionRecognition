@@ -1,6 +1,6 @@
-# HealthcareModel
+# ActionRecognition
 
-Models for care settings (hospital wards, waiting rooms, homes), built as small classifiers on **short sequences of keypoints** instead of video models: a pose or hand model per frame removes background, clothing and lighting, so the classifier only sees motion and stays tiny. Engines are TensorRT, everything runs on the GPU. Moved out of [ModelTemplate](https://github.com/tuan2k33/ModelTemplate) (`ActionClassifier/`) on 2026-11-30 with its history.
+How to train action recognition as a small classifier on **short sequences of keypoints** instead of a video model: a pose or hand model per frame removes background, clothing and lighting, so the classifier only sees motion and stays tiny. Engines are TensorRT, everything runs on the GPU. Moved out of [ModelTemplate](https://github.com/tuan2k33/ModelTemplate) (`ActionClassifier/`) on 2026-11-30 with its history.
 
 ```
 video -> keypoint model per frame (each person or hand, tracked)
