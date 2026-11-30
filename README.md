@@ -24,7 +24,7 @@ video -> keypoint model per frame (each person or hand, tracked)
 
 ## License
 
-Code: [GNU AGPL-3.0](LICENSE), as in ModelTemplate where it was written. Models keep their own licenses: MediaPipe Hands is Apache-2.0. Every model used here must allow commercial use.
+Code: [Apache-2.0](LICENSE) (until 2026-11-30 it was AGPL-3.0, as part of ModelTemplate). Models keep their own licenses: MediaPipe Hands is Apache-2.0. Every model used here must allow commercial use.
 
 ## AI Disclosure
 
