@@ -1,5 +1,5 @@
 cache/
-weight/
+/weight
 __pycache__/
 data
 log/
