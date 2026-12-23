@@ -1,13 +1,12 @@
-# CLAUDE.md
+@README.md
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Goal
+## Tasks
 
-Action recognition trained as small classifiers on short keypoint sequences (hands, body pose), TensorRT engines on the GPU; each folder is one task and doubles as a recipe for the next. Moved out of ModelTemplate (`ActionClassifier/`) on 2026-11-30 with its history. One folder per task, each with its own README (results, options, limits); read it before changing one.
+Each folder is one task and doubles as a recipe for the next. One folder per task, each with its own README (results, options, limits); read it before changing one.
 
 - `handwash/` — WHO hand-washing step and washing time from MediaPipe hand landmarks. `hands.py` rebuilds MediaPipe HandLandmarker (palm detector, fixed-shape 2-hand NMS, GridSample rotated crop, landmarks, tracking state in/out) as one TensorRT graph; `train.py` (TCN, `Window` = filling + normalization + TCN exported as the classifier engine), `run.py` (video -> both engines -> step per frame + washing time, alerts), `pskus_eval.py` (whole PSKUS, the settled scoring: frames +-1 s, 40 s rule), `seg.py` (whole-video MS-TCN, train/eval by DataSet split, the default model of `run.py`). METC data in `data/handwash/metc`, PSKUS in `data/handwash/pskus`.
-- Planned: posture / falls (2 s windows of body pose) and stillness events; plan in the root README.
 
 ## Commands
 

@@ -1,5 +1,15 @@
 # SPRINT (2026-11-30)
 
+## Goal
+
+(nháp, chờ user xác nhận)
+
+Posture / falls from 2 s windows of body pose (walking, sitting down, standing still, lying, falling), and a stillness event for staff to check.
+
+## Done when
+
+(chờ user điền)
+
 ## Doing: nothing open
 
 Repo created 2026-11-30 from ModelTemplate `ActionClassifier/` (history kept), pushed to github.com/tuan2k33/ActionRecognition (public, Apache-2.0). `seg.py eval` on test gives the same numbers (87.6 / 86.0, either rule 0.8% FA / 80.4% caught).
